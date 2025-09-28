@@ -69,5 +69,66 @@
 	};
 	sitePlusMinus();
 
+	// Search functionality
+	window.searchProducts = function() {
+		var searchTerm = document.getElementById('searchInput').value.toLowerCase();
+		if (searchTerm.trim() === '') {
+			alert('Please enter a search term');
+			return;
+		}
+		
+		// Store search term and redirect to shop page
+		sessionStorage.setItem('searchTerm', searchTerm);
+		window.location.href = 'shop.html';
+	};
+
+	// Execute search on shop page
+	if (window.location.pathname.includes('shop.html')) {
+		var searchTerm = sessionStorage.getItem('searchTerm');
+		if (searchTerm) {
+			filterProducts(searchTerm);
+			sessionStorage.removeItem('searchTerm');
+		}
+	}
+
+	function filterProducts(searchTerm) {
+		var products = document.querySelectorAll('.product-item');
+		var found = false;
+		
+		products.forEach(function(product) {
+			var title = product.querySelector('.product-title');
+			if (title && title.textContent.toLowerCase().includes(searchTerm)) {
+				product.style.display = 'block';
+				product.parentElement.style.display = 'block';
+				found = true;
+			} else {
+				product.style.display = 'none';
+				product.parentElement.style.display = 'none';
+			}
+		});
+
+		if (!found) {
+			var container = document.querySelector('.product-section .container .row');
+			if (container) {
+				var noResults = document.createElement('div');
+				noResults.className = 'col-12 text-center';
+				noResults.innerHTML = '<h3>No products found for "' + searchTerm + '"</h3><p><a href="shop.html" class="btn btn-primary">View All Products</a></p>';
+				container.appendChild(noResults);
+			}
+		}
+	}
+
+	// Allow search on Enter key
+	document.addEventListener('DOMContentLoaded', function() {
+		var searchInput = document.getElementById('searchInput');
+		if (searchInput) {
+			searchInput.addEventListener('keypress', function(e) {
+				if (e.key === 'Enter') {
+					searchProducts();
+				}
+			});
+		}
+	});
+
 
 })()

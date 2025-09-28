@@ -49,7 +49,15 @@
 					</ul>
 
 					<ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
-						<li><a class="nav-link" href="#"><img src="images/user.svg"></a></li>
+						<li class="nav-item">
+							<div class="search-container" style="position: relative;">
+								<input type="text" id="searchInput" placeholder="Search products..." style="padding: 8px; border-radius: 20px; border: 1px solid #ddd; width: 200px;">
+								<button onclick="searchProducts()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); border: none; background: none; cursor: pointer;">
+									<i class="fa fa-search"></i>
+								</button>
+							</div>
+						</li>
+						<li><a class="nav-link" href="contact.html"><img src="images/user.svg"></a></li>
 						<li><a class="nav-link" href="cart.html"><img src="images/cart.svg"></a></li>
 					</ul>
 				</div>
@@ -66,7 +74,7 @@
 							<div class="intro-excerpt">
 								<h1>About Us</h1>
 								<p class="mb-4">Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
-								<p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="#" class="btn btn-white-outline">Explore</a></p>
+								<p><a href="shop.html" class="btn btn-secondary me-2">Shop Now</a><a href="services.html" class="btn btn-white-outline">Explore</a></p>
 							</div>
 						</div>
 						<div class="col-lg-7">
